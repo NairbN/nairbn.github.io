@@ -1,0 +1,31 @@
+---
+// Storage + backups (brian/flynn-homelab#5, plan v2.1a step 6a). Read-only; data from lydia GET /api/storage and
+// GET /api/backups (client side).
+import InternalPage from '../../layouts/InternalPage.astro';
+---
+<InternalPage page="storage" title="Storage" heading="Storage and backups" lede="Disks, pools and drives, the newest backup of every service, and what expires soon.">
+  <section class="isec lab-grid" aria-label="Storage and backups">
+    <div class="card glass">
+      <h2 class="card-h">Capacity</h2>
+      <p class="lab-msg" id="st-msg" role="status">Loading…</p>
+      <div class="mts" id="st-cap"></div>
+    </div>
+    <div class="card glass">
+      <h2 class="card-h">Drives</h2>
+      <ul class="drives" id="st-drives"></ul>
+    </div>
+    <div class="card glass wide">
+      <h2 class="card-h">Newest backup per service</h2>
+      <p class="lab-msg" id="bk-msg" role="status">Loading…</p>
+      <ul class="bk" id="bk-list"></ul>
+    </div>
+    <div class="card glass wide">
+      <h2 class="card-h">Expiry calendar</h2>
+      <ul class="exp" id="exp-list"></ul>
+      <p class="lab-msg" id="exp-msg" hidden>Nothing expires in the list yet.</p>
+    </div>
+  </section>
+  <script>
+    import '../../client/storage';
+  </script>
+</InternalPage>

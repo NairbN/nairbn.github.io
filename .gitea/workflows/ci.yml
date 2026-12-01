@@ -1,0 +1,22 @@
+# CI for the Heisenberg Lab site (private Gitea mirror; the public copy on GitHub ignores .gitea/).
+# Runner badger (CT 125, host mode): Node 20, Chromium, /opt/ci-tools (playwright-core, axe-core, impeccable).
+# Builds both targets with the mock data and runs the UI audit (axe WCAG 2.2 AA + Impeccable, desktop + phone).
+name: site-ci
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-and-audit:
+    runs-on: debian-13
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: npm ci --no-audit --no-fund
+      - name: build internal + public (mock data)
+        run: npm run build:internal && npm run build:public
+      - name: UI audit, internal portal
+        run: node scripts/ui-audit.cjs dist-internal / /services/ /health/ /ops/ /settings/ /board/ /storage/ /timeline/ /lab/jobs/
+      - name: UI audit, public site
+        if: always()
+        run: node scripts/ui-audit.cjs dist-public / /services/ /vitals/ /hardware/ /stories/ /about/

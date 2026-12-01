@@ -59,7 +59,7 @@ html[data-theme='light'] .home-p { text-shadow: 0 1px 12px rgba(255, 255, 255, 0
 .stat-l { font-size: 15px; font-weight: 600; }
 .stat-s { font-size: 13px; font-weight: 500; color: var(--text2); }
 .home-credit { position: absolute; left: 0; right: 0; bottom: 20px; }
-.home-credit .wrap { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 500; color: var(--credit); text-shadow: var(--credit-shadow); }
+.home-credit .wrap { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 500; color: var(--credit); text-shadow: var(--credit-shadow); }
 .home-credit a { text-underline-offset: 2px; }
 .pc-for { display: none; }
 html[data-period='morning'] .pc-for[data-p='morning'], html[data-period='midday'] .pc-for[data-p='midday'], html[data-period='night'] .pc-for[data-p='night'] { display: inline; }
@@ -78,7 +78,7 @@ html[data-period='morning'] .pc-for[data-p='morning'], html[data-period='midday'
     width: 100%; padding: 22px; border-radius: 28px; gap: 10px 20px; align-items: center; grid-template-columns: 132px 1fr; grid-template-areas: 'ring head' 'ring legend';
   }
   .hv-t { font-size: 16px; }
-  .hv-s { font-size: 11px; }
+  .hv-s { font-size: 12px; }
   .hv-ring svg { width: 132px; height: 132px; }
   .hv-legend { gap: 10px; align-self: start; }
   .home-stats { margin-top: 12px; }
@@ -113,7 +113,7 @@ html[data-period='morning'] .pc-for[data-p='morning'], html[data-period='midday'
   .svc-ico svg { width: 36px; height: 36px; }
   .svc-dot { top: -4px; right: -4px; width: 14px; height: 14px; }
   .svc-n { font-size: 13px; }
-  .svc-r { font-size: 11px; }
+  .svc-r { font-size: 12px; }
 }
 
 /* ===== Vitals ===== */
@@ -148,7 +148,7 @@ html[data-period='morning'] .pc-for[data-p='morning'], html[data-period='midday'
   .vb-n { justify-content: center; font-size: 13px; gap: 6px; }
   .vb-n .swatch { width: 8px; height: 8px; }
   .vb-v { font-size: 26px; }
-  .vb-s { font-size: 11px; }
+  .vb-s { font-size: 12px; }
   .up-card { padding: 22px; border-radius: 28px; gap: 18px; }
   .up-t { font-size: 17px; }
   .up-v { font-size: 24px; }
@@ -156,7 +156,7 @@ html[data-period='morning'] .pc-for[data-p='morning'], html[data-period='midday'
   .uc { gap: 6px; }
   .uc svg { width: 52px; height: 52px; }
   .uc-v { font-size: 12px; }
-  .uc-n { font-size: 10px; }
+  .uc-n { font-size: 11px; }
   .up-foot { display: none; }
   .ops-strip { margin-top: 16px; }
   .op { padding: 16px 18px; }
@@ -218,7 +218,7 @@ html[data-period='morning'] .pc-for[data-p='morning'], html[data-period='midday'
   .fleet h2 { font-size: 30px; letter-spacing: -0.03em; margin-left: 8px; }
   .fleet-grid { grid-template-columns: 1fr; gap: 14px; }
   .fleet-card { padding: 18px 20px; border-radius: 22px; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; }
-  .fleet-card .badge { grid-column: 2; grid-row: 1; font-size: 11px; }
+  .fleet-card .badge { grid-column: 2; grid-row: 1; font-size: 12px; }
   .fleet-n { grid-column: 1; grid-row: 1; font-size: 20px; }
   .fleet-k, .fleet-d { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; }
 }
@@ -229,6 +229,7 @@ html[data-period='morning'] .pc-for[data-p='morning'], html[data-period='midday'
 .sec-h { font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; text-shadow: var(--title-shadow); }
 .sec-sub { margin-top: 10px; font-size: 17px; line-height: 1.45; color: var(--text2); max-width: 60ch; text-shadow: var(--body-shadow); }
 .sec-body { margin-top: 28px; }
+html[data-page='stories'] .cs { background: var(--glass-strong); }
 .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .cs {
   all: unset; box-sizing: border-box; cursor: pointer; padding: 26px; border-radius: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left;
@@ -346,6 +347,5 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Phone: all six pages in the tab bar (no "more" menu), and more opaque Stories cards over the photo */
 @media (max-width: 899.98px) {
   .tabbar-pub { left: 10px; right: 10px; padding: 5px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .tabbar-pub a { font-size: 9.5px; letter-spacing: -0.01em; border-radius: 24px; }
-  html[data-page='stories'] .cs { background: var(--glass-strong); }
+  .tabbar-pub a { font-size: 11px; letter-spacing: -0.02em; border-radius: 24px; }
 }

@@ -57,7 +57,7 @@ const boot = bootScript(photoMap);
   </head>
   <body>
     <div class="stage" data-bd data-blur aria-hidden="true"><img alt="" /><img alt="" /></div>
-    <div class="top" data-bd><img alt="" /><img alt="" /></div>
+    <div class="top" data-bd aria-hidden="true"><img alt="" /><img alt="" /></div>
     <div class="veil" aria-hidden="true"></div>
     {internal ? <script is:inline src="/boot-init.js"></script> : <script is:inline>window.hlBackdrop && window.hlBackdrop.init();</script>}
     <a class="skip" href="#main">Skip to content</a>

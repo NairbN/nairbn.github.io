@@ -1,0 +1,30 @@
+---
+// v2.1a action sheet + job sheet (brian/flynn-homelab#5). Filled by client/lab.ts with DOM APIs only.
+---
+<dialog class="sheet bsheet" id="lab-sheet" aria-labelledby="ls-title">
+  <div class="bs-in">
+    <span class="grab" aria-hidden="true"></span>
+    <h2 class="bs-h" id="ls-title">Action</h2>
+    <p class="bs-p" id="ls-summary"></p>
+    <div id="ls-body"></div>
+    <p class="bs-foot" id="ls-note" hidden></p>
+    <p class="note" id="ls-error" role="alert" hidden></p>
+    <div class="bs-actions">
+      <button type="button" class="btn-lg solid" id="ls-go">Continue</button>
+      <button type="button" class="btn-lg quiet" id="ls-cancel">Cancel</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sheet bsheet" id="job-sheet" aria-labelledby="js-title">
+  <div class="bs-in">
+    <span class="grab" aria-hidden="true"></span>
+    <h2 class="bs-h" id="js-title">Job</h2>
+    <p class="bs-p job-state" id="js-state" role="status"></p>
+    <ol class="job-steps" id="js-steps"></ol>
+    <p class="bs-foot" id="js-msg"></p>
+    <div class="bs-actions">
+      <button type="button" class="btn-lg quiet" id="js-cancel" hidden>Cancel job</button>
+      <button type="button" class="btn-lg solid" id="js-close">Close</button>
+    </div>
+  </div>
+</dialog>

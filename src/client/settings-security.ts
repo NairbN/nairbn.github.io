@@ -35,7 +35,10 @@ initSettings().then(async (c) => {
     const rows = passkeys.map((p) => {
       const inp = h('input', { class: 'field', id: `rn-${p.id}`, value: String(p.name ?? ''), maxlength: '40', 'aria-label': 'Passkey name' });
       return h('div', { class: 'pk' },
-        h('span', { class: 's-t' }, h('b', null, String(p.name)), h('small', null, `${p.synced ? 'Synced passkey' : 'This device only'}. Added ${fmtWhen(p.created_at)}.${p.last_used_at ? ` Last used ${fmtWhen(p.last_used_at)}.` : ''}`)),
+        h('span', { class: 's-t' }, h('b', null, String(p.name)), h('small', null, `${p.synced ? 'Synced passkey' : 'This device only'}. Added ${fmtWhen(p.created_at)}.${p.last_used_at ? ` Last used ${fmtWhen(p.last_used_at)}.` : ''}`),
+          typeof p.fingerprint === 'string' && /^[0-9a-f]{64}$/.test(p.fingerprint)
+            ? h('small', null, 'Fingerprint (SHA-256) ', h('span', { class: 'fp' }, p.fingerprint.match(/.{4}/g)!.join(' ')))
+            : null),
         renaming === p.id ? h('div', { class: 'rename' }, inp, h('button', { type: 'button', class: 'btn-solid', onClick: async () => { const r = await put(`/api/security/passkeys/${encodeURIComponent(p.id)}`, { name: (inp as HTMLInputElement).value.trim() }, { ok: 'Renamed' }); if (r?.ok) { renaming = null; await loadAll(); draw(); } } }, 'Save'), h('button', { type: 'button', class: 'btn-ghost', onClick: () => { renaming = null; draw(); } }, 'Cancel'))
           : h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn-ghost', id: `rnb-${p.id}`, onClick: () => { renaming = p.id; draw(); document.getElementById(`rn-${p.id}`)?.focus(); } }, 'Rename'),
             h('button', { type: 'button', class: 'btn-ghost btn-danger', disabled: passkeys.length < 2, 'aria-label': `Remove ${p.name}`, onClick: async () => {

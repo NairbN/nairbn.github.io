@@ -1,0 +1,42 @@
+---
+// Jobs, quiet mode and silences (brian/flynn-homelab#5, plan v2.1a step 6a). The job list is read-only; quiet mode
+// and silences are lab actions and only exist when FLAGS.quickActions is on (off until go-live).
+import InternalPage from '../../layouts/InternalPage.astro';
+import { FLAGS } from '../../lib/flags';
+---
+<InternalPage page="jobs" title="Jobs" heading="Jobs" lede="What the portal did for you lately, and the alerts you have paused.">
+  <section class="isec lab-grid" aria-label="Jobs and alerts" id="jobs-root" data-actions={FLAGS.quickActions ? 'on' : 'off'}>
+    {FLAGS.quickActions && (
+      <div class="card glass quiet-card" id="quiet-card">
+        <h2 class="card-h">Quiet mode</h2>
+        <p class="lab-msg" id="quiet-msg" role="status">Loading…</p>
+        <div class="acts">
+          <button type="button" class="btn-solid" id="quiet-start">Start quiet mode</button>
+          <button type="button" class="btn-ghost" id="quiet-end" hidden>End now</button>
+        </div>
+        <p class="lab-msg">Security alerts (audit chain, sign-in failures) always stay on.</p>
+      </div>
+    )}
+    {FLAGS.quickActions && (
+      <div class="card glass" id="sil-card">
+        <h2 class="card-h">Paused alerts</h2>
+        <ul class="jobs" id="sil-list"></ul>
+        <p class="lab-msg" id="sil-empty">No alert is paused by the portal.</p>
+      </div>
+    )}
+    <div class="card glass wide">
+      <h2 class="card-h">Recent jobs</h2>
+      <p class="lab-msg" id="jobs-msg" role="status">Loading…</p>
+      <ul class="jobs" id="jobs-list"></ul>
+    </div>
+    {FLAGS.quickActions && (
+      <div class="card glass wide" id="rules-card">
+        <h2 class="card-h">Silence one alert</h2>
+        <ul class="jobs" id="rules-list"></ul>
+      </div>
+    )}
+  </section>
+  <script>
+    import '../../client/jobs';
+  </script>
+</InternalPage>

@@ -1,0 +1,42 @@
+---
+// Board page (brian/flynn-homelab#7): the Lab board by state, read-only. Data from lydia GET /api/board (client side).
+import InternalPage from '../../layouts/InternalPage.astro';
+const COLS = [
+  { key: 'Ready', short: 'Ready', empty: 'Nothing ready. Move cards from Backlog in Gitea.' },
+  { key: 'In progress', short: 'Doing', empty: 'Nobody is working on a card right now.' },
+  { key: 'In review', short: 'Review', empty: 'Nothing waiting for review.' },
+  { key: 'Backlog', short: 'Backlog', empty: 'The backlog is empty.' },
+  { key: 'Idea', short: 'Ideas', empty: 'No raw ideas.' },
+];
+// Gitea origin is injected by the internal build (PUBLIC_GITEA_ORIGIN); unset = no external links.
+const ORIGIN = (import.meta.env.PUBLIC_GITEA_ORIGIN ?? '').replace(/\/+$/, '');
+const BOARD = ORIGIN ? `${ORIGIN}/brian/flynn-homelab/projects/1` : undefined;
+---
+<InternalPage page="board" title="Board" heading="Board" lede="Every open idea, story and bug, by state. Order Ready in Gitea; flynn pulls the top card.">
+  <section class="isec board" aria-label="Lab board" id="board" data-sel="Ready">
+    <div class="board-head">
+      <p class="board-meta muted" id="board-meta" role="status">Loading the board…</p>
+      <a class="btn-solid board-open" id="board-open" href={BOARD} target="_blank" rel="noopener" hidden={!BOARD}>Open in Gitea<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7 M9 7h8v8" /></svg></a>
+    </div>
+    <div class="bsw" role="tablist" aria-label="Card state">
+      {COLS.map((c) => (
+        <button type="button" role="tab" class="bsw-b" data-col={c.key} aria-selected={c.key === 'Ready' ? 'true' : 'false'} aria-controls={`col-${c.short}`}>
+          <span class="bsw-n" data-count={c.key}>–</span><span class="bsw-l">{c.short}</span>
+        </button>
+      ))}
+    </div>
+    <div class="bcols">
+      {COLS.map((c) => (
+        <section class="bcol" id={`col-${c.short}`} data-col={c.key} role="tabpanel" aria-label={c.key}>
+          <h2 class="bcol-h">{c.key}<span class="bcol-n" data-count={c.key}>–</span></h2>
+          <p class="bcol-empty" hidden>{c.empty}</p>
+          <ul class="bcards" data-cards={c.key}></ul>
+          <a class="bcol-more" data-more={c.key} href={BOARD} target="_blank" rel="noopener" hidden></a>
+        </section>
+      ))}
+    </div>
+  </section>
+  <script>
+    import '../../client/board';
+  </script>
+</InternalPage>

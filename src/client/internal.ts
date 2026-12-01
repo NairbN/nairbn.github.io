@@ -7,7 +7,9 @@ import type { InternalData } from '../lib/types';
 const DATA_URL = '/data/internal.json';
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 let data: InternalData | null = null;
-let sort: { k: SortKey; dir: 1 | -1 } = { k: 'id', dir: 1 };
+const params = new URLSearchParams(location.search);
+/** ?focus=notrunning (from the Overview stat tile): sort by status, so stopped/down services come first. */
+let sort: { k: SortKey; dir: 1 | -1 } = params.get('focus') === 'notrunning' ? { k: 'status', dir: 1 } : { k: 'id', dir: 1 };
 let fetchOk = true;
 let opener: HTMLElement | null = null;
 
@@ -54,6 +56,7 @@ function openGuest(id: number, from: HTMLElement) {
   opener = from;
   $('panel-body').innerHTML = panelHtml(g);
   dlg?.showModal();
+  document.dispatchEvent(new CustomEvent('portal:guest', { detail: { id } }));  // v2.1a: client/lab-ui adds actions
 }
 
 initShell();
@@ -62,17 +65,18 @@ dlg?.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTM
 dlg?.addEventListener('close', () => opener?.focus());
 
 /** Grid / List switch on the Services page; the choice is remembered per browser. */
-function setView(v: 'grid' | 'list') {
+function setView(v: 'grid' | 'list', remember = true) {
   const g = document.getElementById('view-grid'), l = document.getElementById('view-list');
   if (!g || !l) return;
   g.hidden = v !== 'grid'; l.hidden = v !== 'list';
   document.querySelectorAll<HTMLElement>('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-  try { localStorage.setItem('hl-svc-view', v); } catch { /* storage may be blocked */ }
+  if (remember) try { localStorage.setItem('hl-svc-view', v); } catch { /* storage may be blocked */ }
 }
 if (document.querySelector('[data-view]')) {
   let v: string | null = null;
   try { v = localStorage.getItem('hl-svc-view'); } catch { /* ignore */ }
-  setView(v === 'list' ? 'list' : 'grid');
+  const asked = params.get('view');
+  if (asked === 'list' || asked === 'grid') setView(asked, false); else setView(v === 'list' ? 'list' : 'grid');
 }
 
 document.addEventListener('click', (e) => {

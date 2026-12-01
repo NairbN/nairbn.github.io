@@ -1,0 +1,28 @@
+---
+// Timeline (brian/flynn-homelab#5, plan v2.1a step 6a): one day of portal actions, Proxmox tasks, vault changes and
+// alert changes. Read-only; data from lydia GET /api/timeline.
+import InternalPage from '../../layouts/InternalPage.astro';
+---
+<InternalPage page="timeline" title="Timeline" heading="Timeline" lede="Everything that happened in the lab on one day, newest first.">
+  <section class="isec" aria-label="Timeline">
+    <div class="card glass">
+      <div class="tl-day">
+        <button type="button" class="btn-ghost btn-sm" id="tl-prev">Previous day</button>
+        <b id="tl-date" aria-live="polite">Today</b>
+        <button type="button" class="btn-ghost btn-sm" id="tl-next">Next day</button>
+      </div>
+      <div class="segc" role="group" aria-label="Show" id="tl-kinds">
+        <button type="button" data-k="" aria-pressed="true">All</button>
+        <button type="button" data-k="action" aria-pressed="false">Actions</button>
+        <button type="button" data-k="task" aria-pressed="false">Proxmox</button>
+        <button type="button" data-k="vault" aria-pressed="false">Vault</button>
+        <button type="button" data-k="alert" aria-pressed="false">Alerts</button>
+      </div>
+      <p class="lab-msg" id="tl-msg" role="status">Loading…</p>
+      <ul class="tl" id="tl-list"></ul>
+    </div>
+  </section>
+  <script>
+    import '../../client/timeline';
+  </script>
+</InternalPage>

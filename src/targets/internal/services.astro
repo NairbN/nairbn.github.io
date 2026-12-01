@@ -13,5 +13,8 @@ const sort = { k: 'id' as const, dir: 1 as const };
   </div>
   <section class="isec" id="view-grid" aria-label="Services grid"><ul class="svc-card glass" data-slot="appsHtml" set:html={V.appsHtml(d)} /></section>
   <section class="isec" id="view-list" aria-label="Services list" hidden><div class="card glass flush" id="guests-slot" set:html={V.guestTableHtml(d.guests, sort)} /></section>
+  <script>
+    import '../../client/lab-ui';
+  </script>
   <dialog slot="after" class="sheet" id="panel" aria-labelledby="panel-t"><div class="sheet-in"><button type="button" class="icon-btn sheet-close" data-close aria-label="Close details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button><div id="panel-body"></div></div></dialog>
 </InternalPage>

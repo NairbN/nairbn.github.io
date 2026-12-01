@@ -2,9 +2,11 @@
 import Base from './Base.astro';
 import InternalNav from '../components/InternalNav.astro';
 import PortalChrome from '../components/PortalChrome.astro';
+import LabSheets from '../components/LabSheets.astro';
 import '../styles/public.css';
 import '../styles/internal.css';
 import '../styles/portal.css';
+import '../styles/lab.css';
 interface Props { page: string; title: string; heading: string; lede: string; sub?: string }
 const { page, title, heading, lede, sub } = Astro.props;
 const SUBS = [
@@ -36,6 +38,7 @@ const SUBS = [
   </main>
   <slot name="after" />
   <PortalChrome />
+  <LabSheets />
   <script>
     import '../client/internal';
     import '../client/portal';
